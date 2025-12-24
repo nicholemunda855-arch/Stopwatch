@@ -9,15 +9,62 @@
 </head>
 <body>
     <div class="container">
-        <div class="inner">
-            <p>
-                <span class="minutes">00</span> :
-                <span class="seconds">00</span>:
-                <span class="tens">00</span>
-            </p><br>
-            <button class="btn-start">Start</button>
-            <button class="btn-stop">Stop</button>
-            <button class="btn-reset">Reset</button>
+        <button class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">🌙</span>
+        </button>
+        <div class="stopwatch-wrapper">
+            <div class="mode-switch" role="tablist" aria-label="Mode selector">
+                <div class="mode-slider"></div>
+                <button class="mode-btn active" data-mode="stopwatch" role="tab" aria-selected="true">Stopwatch</button>
+                <button class="mode-btn" data-mode="timer" role="tab" aria-selected="false">Timer</button>
+            </div>
+            <div class="title-section">
+                <h1 class="main-title">STOPWATCH TIMER</h1>
+                <p class="subtitle">Lap Time & Performance Tracker</p>
+            </div>
+            <div class="timer-container" aria-live="polite">
+                <div class="timer-display">
+                    <div class="time-main">
+                        <span class="minutes">00</span>
+                        <span class="colon">:</span>
+                        <span class="seconds">00</span>
+                    </div>
+                    <span class="tens">00</span>
+                </div>
+            </div>
+            <div class="timer-inputs hidden" aria-label="Timer input controls">
+                <div class="input-group">
+                    <label for="timerMinutes">Minutes</label>
+                    <div class="input-control">
+                        <button class="input-btn decrement" data-target="timerMinutes" aria-label="Decrease minutes">−</button>
+                        <input id="timerMinutes" type="number" min="0" max="59" value="0" inputmode="numeric" aria-label="Minutes">
+                        <button class="input-btn increment" data-target="timerMinutes" aria-label="Increase minutes">+</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="timerSeconds">Seconds</label>
+                    <div class="input-control">
+                        <button class="input-btn decrement" data-target="timerSeconds" aria-label="Decrease seconds">−</button>
+                        <input id="timerSeconds" type="number" min="0" max="59" value="0" inputmode="numeric" aria-label="Seconds">
+                        <button class="input-btn increment" data-target="timerSeconds" aria-label="Increase seconds">+</button>
+                    </div>
+                </div>
+            </div>
+            <p class="status-text">Ready</p>
+            <div class="button-group stopwatch-controls">
+                <button class="btn btn-start">Start</button>
+                <button class="btn btn-stop" disabled>Stop</button>
+                <button class="btn btn-lap" disabled>Lap</button>
+                <button class="btn btn-reset">Reset</button>
+            </div>
+            <div class="button-group timer-controls hidden">
+                <button class="btn btn-timer-start" disabled>Start</button>
+                <button class="btn btn-timer-pause" disabled>Pause</button>
+                <button class="btn btn-timer-reset">Reset</button>
+            </div>
+            <div class="lap-list-container">
+                <div class="lap-list" id="lapList"></div>
+            </div>
         </div>
     </div>
 
